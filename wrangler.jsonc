@@ -1,1 +1,8 @@
-
+{
+  "name": "repairlink-online-hvac",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
