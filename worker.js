@@ -34,6 +34,7 @@ export default {
           element.onEndTag(() => {
             if (!headerCallCtaFound) {
               element.append('<a class="nav-cta rl-header-call" href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now <small>DEMO ONLY · NOT ACTIVE</small></a>', { html: true });
+              headerCallCtaFound = true;
             }
           });
         }
