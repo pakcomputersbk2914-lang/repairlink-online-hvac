@@ -6,14 +6,14 @@ This repository contains the static HTML/CSS website and Cloudflare Worker for h
 - USA HVAC information and location directory only.
 - 12 dedicated HVAC service-topic pages.
 - 18 existing state/district directories.
-- 4,120 existing city pages; preserve source ZIP/city records and do not invent coverage.
+- 4,120 existing city pages plus 55 existing neighborhood pages; preserve all source ZIP/city/neighborhood records and do not invent coverage.
 - About, Contact, How It Works, FAQ, Resources, Privacy Policy, Terms, Disclaimer, Accessibility, and 404 pages.
 - XML sitemap and robots.txt.
 - Responsive layout and HVAC illustration.
-- Sitewide demo-only Call Now presentation managed by `worker.js`.
+- Sitewide demo-only Call Now presentation managed by `worker.js`: header CTA on all pages, two in-main CTAs on non-location pages (intro and lower page), and ZIP-availability call wording plus referral disclosure/Disclaimer link in location-page footers.
 
 ## Call button status
-The current placeholder is 202-555-0100 and is marked **DEMO ONLY — NOT ACTIVE**. It is a reserved fictional number and is not connected to a provider. Do not represent it as a working call line or live referral route. Replace it with an approved, tested HVAC tracking number before accepting calls or traffic.
+The current placeholder is 202-555-0100 and is marked **DEMO ONLY — NOT ACTIVE**. It is not a working call line and cannot satisfy live call tracking or campaign routing. It is a reserved fictional number and is not connected to a provider. Do not represent it as a working call line or live referral route. Replace it with an approved, tested HVAC tracking number before accepting calls or traffic.
 
 ## Cloudflare Worker deployment
 - Worker name: `repairlink-online-hvac`
