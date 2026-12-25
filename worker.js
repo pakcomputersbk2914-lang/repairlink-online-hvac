@@ -26,7 +26,7 @@ export default {
       .on("footer", {
         element(element) {
           element.append(
-            '<p class="rl-referral-disclosure" style="font-size:.88rem;line-height:1.6;opacity:.92;margin-top:16px">RepairLink is an independent information and connection website, not a contractor. We connect visitors with independent local service providers. Where a referral or marketing arrangement is active, RepairLink may receive compensation for qualifying calls or referrals. Provider availability, qualifications, pricing and scheduling must be confirmed directly with the provider. <a href="/disclaimer/">Referral Disclaimer</a>.</p>',
+            '<p class="rl-referral-disclosure" style="font-size:.88rem;line-height:1.6;opacity:.92;margin-top:16px">RepairLink is an independent information and connection website, not a contractor. We connect visitors with independent local service providers. RepairLink may receive compensation for qualifying calls or referrals. Provider availability, qualifications, pricing and scheduling must be confirmed directly with the provider. <a href="/disclaimer/">Referral Disclaimer</a>.</p>',
             { html: true }
           );
         }
