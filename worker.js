@@ -17,7 +17,6 @@ export default {
           element.setAttribute("href", "tel:+12025550100");
           element.setAttribute("aria-label", "Call Now — demo number only, not active");
           element.setAttribute("data-call-status", "demo-only");
-          element.append('<small class="rl-inline-demo-warning"> · DEMO ONLY · NOT ACTIVE</small>', { html: true });
         }
       })
       .on("header a.nav-cta", {
@@ -26,6 +25,7 @@ export default {
           element.setAttribute("href", "tel:+12025550100");
           element.setAttribute("aria-label", "Call Now — demo number only, not active");
           element.setAttribute("data-call-status", "demo-only");
+          element.append('<small class="rl-inline-demo-warning">DEMO ONLY · NOT ACTIVE</small>', { html: true });
         },
         text(text) {
           if (/request service/i.test(text.text)) text.replace("Call Now");
@@ -101,7 +101,7 @@ export default {
           element.append('<style>.rl-inline-demo-warning{display:inline-block;margin-left:5px;font-size:9px;font-weight:900;letter-spacing:.2px;color:#8a4b12}.rl-header-call small{display:block;font-size:9px;font-weight:800}.rl-inline-callbar{width:min(1180px,92%);margin:16px auto;padding:13px 17px;border:1px solid #d9e7ec;border-radius:12px;background:#eff8f8;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#17374a;font:14px/1.4 Arial,sans-serif}.rl-inline-callbar strong,.rl-inline-callbar span{display:block}.rl-inline-callbar span{font-size:11px;color:#8a4b12;margin-top:3px}.rl-inline-callbar>a{flex:none;background:#18b8a6;color:#062c32!important;padding:10px 15px;border-radius:8px;font-weight:900;text-decoration:none!important}.rl-inline-callbar>a small{display:block;font-size:9px}.rl-referral-disclosure{margin:22px auto 0;padding:16px 18px;max-width:1180px;border:1px solid #d5e1e8;border-radius:10px;background:#f2f7fa;color:#33495a;font:13px/1.6 Arial,sans-serif}.rl-referral-disclosure a{font-weight:700;color:#087f91;text-decoration:underline}.rl-referral-disclosure span{display:block;margin-top:5px;font-weight:700;color:#8a4b12}a.mobile-call{display:none!important}@media(max-width:760px){.rl-inline-callbar{align-items:stretch;flex-direction:column}.rl-inline-callbar>a{text-align:center}.rl-header-call small{font-size:8px}}@media(prefers-reduced-motion:reduce){.rl-inline-callbar{transition:none}}</style>', { html: true });
         },
         text(text) {
-          const updated = text.text.replaceAll("+1 (202) 555-0100", "202-555-0100 (DEMO ONLY — NOT ACTIVE)").replaceAll("(202) 555-0100", "202-555-0100 (DEMO ONLY — NOT ACTIVE)");
+          const updated = text.text.replaceAll("+1 (202) 555-0100", "202-555-0100").replaceAll("(202) 555-0100", "202-555-0100");
           if (updated !== text.text) text.replace(updated);
         }
       })
