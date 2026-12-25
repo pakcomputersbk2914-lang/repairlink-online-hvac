@@ -41,9 +41,10 @@ export default {
       })
       .on("header", {
         element(element) {
-          element.onEndTag(() => {
-            if (!headerCallCtaFound && !element.getAttribute("data-rl-header-cta-added")) {
-              element.append('<a class="nav-cta rl-header-call" href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now <small>DEMO ONLY · NOT ACTIVE</small></a>', { html: true });
+          element.onEndTag(endTag => {
+            if (!headerCallCtaFound) {
+              endTag.before('<a class="nav-cta rl-header-call" href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now <small>DEMO ONLY · NOT ACTIVE</small></a>', { html: true });
+              headerCallCtaFound = true;
             }
           });
         }
