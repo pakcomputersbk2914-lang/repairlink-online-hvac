@@ -65,7 +65,7 @@ export default {
       })
       .on("footer", {
         element(element) {
-          if (!isDisclaimerPage) element.append('<div class="rl-referral-disclosure"><strong>Important disclosure:</strong> RepairLink is an independent information and connection website, not an HVAC contractor. Providers are independent. Availability, qualifications, pricing and scheduling must be confirmed directly with the provider. RepairLink may receive compensation if a qualifying referral arrangement is active. <a href="/disclaimer/">Read our full Disclaimer</a>. <span>Call Now is a demonstration placeholder only; it is not connected to an active telephone line or service provider. Do not rely on it to request service.</span></div>', { html: true });
+          if (!isDisclaimerPage) element.append('<div class="rl-referral-disclosure"><strong>Important disclosure:</strong> RepairLink is an independent information and connection website, not an HVAC contractor. Providers are independent. Availability, qualifications, pricing and scheduling must be confirmed directly with the provider. RepairLink may receive compensation if a qualifying referral arrangement is active. <a href="/disclaimer/">Read our full Disclaimer</a>. <span>For service inquiries, use the Call Now option above only after an active provider line is connected. The current number is a demonstration placeholder, is not connected to a provider, and will not place a service call.</span></div>', { html: true });
         }
       })
       .on("body", {
