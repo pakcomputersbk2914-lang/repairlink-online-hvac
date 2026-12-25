@@ -13,3 +13,11 @@ main p,main li{max-width:850px}
 .callout a{font-weight:800}
 @media(max-width:760px){.nav-cta{display:none}.mobile-call{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:12px;justify-content:center;align-items:center;min-height:52px;background:#13b9b6;color:#052b3a;font-weight:900;border-radius:12px;box-shadow:0 8px 30px #071b2d55;text-decoration:none}.mobile-call:hover{text-decoration:none;background:#73e1dc}body{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:32px}
+.hero-copy{min-width:0}
+.hero-art{position:relative}
+.hero-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 34px #00172435);border-radius:22px}
+.call-hero{background:#fff;color:#0b5261}
+.demo-note{font-size:11px!important;color:#c7e1e9!important;margin:8px 0 0!important}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-art{max-width:500px;margin:0 auto}.hero h1{letter-spacing:-1.4px}}
