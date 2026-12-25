@@ -8,6 +8,7 @@ export default {
     const isDisclaimerPage = pathname.startsWith("/disclaimer");
     let headerCallCtaFound = false;
     let mainCallCtaCount = 0;
+    let firstMainParagraphHandled = false;
     let footerHasDisclaimerLink = false;
 
     return new HTMLRewriter()
@@ -53,6 +54,19 @@ export default {
       .on('main a[href^="tel:"]', {
         element() {
           mainCallCtaCount += 1;
+        }
+      })
+      .on("main p", {
+        element(element) {
+          if (!firstMainParagraphHandled && pathname !== "/" && !pathname.startsWith("/service-areas/")) {
+            firstMainParagraphHandled = true;
+            if (mainCallCtaCount < 2) {
+              element.onEndTag(endTag => {
+                endTag.after('<div class="rl-inline-callbar"><div><strong>Need HVAC service information?</strong><span>Demonstration number only — not connected to a provider.</span></div><a href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now · 202-555-0100 <small>DEMO ONLY · NOT ACTIVE</small></a></div>', { html: true });
+              });
+              mainCallCtaCount += 1;
+            }
+          }
         }
       })
       .on("main", {
