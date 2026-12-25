@@ -8,6 +8,7 @@ export default {
     const isDisclaimerPage = pathname.startsWith("/disclaimer");
     let headerCallCtaFound = false;
     let mainCallCtaCount = 0;
+    let footerHasDisclaimerLink = false;
 
     return new HTMLRewriter()
       .on('a[href^="tel:"]', {
@@ -66,9 +67,19 @@ export default {
           });
         }
       })
+      .on('footer a[href="/disclaimer/"]', {
+        element() {
+          footerHasDisclaimerLink = true;
+        }
+      })
       .on("footer", {
         element(element) {
-          if (!isDisclaimerPage) element.append('<div class="rl-referral-disclosure"><strong>Important disclosure:</strong> RepairLink is an independent information and connection website, not an HVAC contractor. Providers are independent. Availability, qualifications, pricing and scheduling must be confirmed directly with the provider. RepairLink may receive compensation if a qualifying referral arrangement is active. <a href="/disclaimer/">Read our full Disclaimer</a>. <span>For service inquiries, use the Call Now option above only after an active provider line is connected. The current number is a demonstration placeholder, is not connected to a provider, and will not place a service call.</span></div>', { html: true });
+          element.onEndTag(endTag => {
+            if (!isDisclaimerPage) {
+              const disclaimerLink = footerHasDisclaimerLink ? "" : ' <a href="/disclaimer/">Read our full Disclaimer</a>.';
+              endTag.before('<div class="rl-referral-disclosure"><strong>Important disclosure:</strong> RepairLink is an independent information and connection website, not an HVAC contractor. Providers are independent. Availability, qualifications, pricing and scheduling must be confirmed directly with the provider. RepairLink may receive compensation if a qualifying referral arrangement is active.' + disclaimerLink + ' <span>To ask about HVAC service availability for your ZIP code, call an independent provider using an active number once one is published. The displayed 202-555-0100 is a demonstration placeholder only; it is not connected and cannot place a service call.</span></div>', { html: true });
+            }
+          });
         }
       })
       .on("body", {
