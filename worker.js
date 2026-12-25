@@ -7,7 +7,7 @@ export default {
     const pathname = new URL(request.url).pathname;
     const isDisclaimerPage = pathname.startsWith("/disclaimer");
     let headerCallCtaFound = false;
-    let mainCallCtaFound = false;
+    let mainCallCtaCount = 0;
 
     return new HTMLRewriter()
       .on('a[href^="tel:"]', {
@@ -49,16 +49,19 @@ export default {
           });
         }
       })
-      .on("main a[href^='tel:']", {
+      .on('main a[href^="tel:"]', {
         element() {
-          mainCallCtaFound = true;
+          mainCallCtaCount += 1;
         }
       })
       .on("main", {
         element(element) {
           element.onEndTag(endTag => {
-            if (!mainCallCtaFound) {
-              endTag.before('<div class="rl-inline-callbar"><div><strong>Need HVAC service information?</strong><span>Demonstration number only — not connected to a provider.</span></div><a href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now · 202-555-0100 <small>DEMO ONLY · NOT ACTIVE</small></a></div>', { html: true });
+            if (!pathname.startsWith("/service-areas/")) {
+              const missing = Math.max(0, 2 - mainCallCtaCount);
+              for (let i = 0; i < missing; i += 1) {
+                endTag.before('<div class="rl-inline-callbar"><div><strong>Need HVAC service information?</strong><span>Demonstration number only — not connected to a provider.</span></div><a href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now · 202-555-0100 <small>DEMO ONLY · NOT ACTIVE</small></a></div>', { html: true });
+              }
             }
           });
         }
