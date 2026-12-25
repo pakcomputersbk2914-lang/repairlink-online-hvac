@@ -55,9 +55,9 @@ export default {
       })
       .on("main", {
         element(element) {
-          element.onEndTag(() => {
+          element.onEndTag(endTag => {
             if (!mainCallCtaFound) {
-              element.append('<div class="rl-inline-callbar"><div><strong>Need HVAC service information?</strong><span>Demonstration number only — not connected to a provider.</span></div><a href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now · 202-555-0100 <small>DEMO ONLY · NOT ACTIVE</small></a></div>', { html: true });
+              endTag.before('<div class="rl-inline-callbar"><div><strong>Need HVAC service information?</strong><span>Demonstration number only — not connected to a provider.</span></div><a href="tel:+12025550100" aria-label="Call Now — demo number only, not active" data-call-status="demo-only">Call Now · 202-555-0100 <small>DEMO ONLY · NOT ACTIVE</small></a></div>', { html: true });
             }
           });
         }
